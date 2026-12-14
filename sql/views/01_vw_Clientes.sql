@@ -38,6 +38,9 @@ WITH DATOS AS
     A.CashOut as CashGastado
 
   FROM `papajohnsec.papajohns_loyalty_ec.Accounts` A
+  -- Excluye cuentas de prueba (ver 00_vw_CuentasPrueba.sql)
+  LEFT JOIN `papajohnsec.papajohns_loyalty_ec.vw_CuentasPrueba` CP ON A.AccountID = CP.AccountID
+  WHERE CP.AccountID IS NULL
 )
 SELECT * 
 FROM DATOS;

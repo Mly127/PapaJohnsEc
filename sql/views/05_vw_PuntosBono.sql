@@ -14,6 +14,9 @@ WITH DATOS AS
     B.PointsRedeemed as PuntosRedimidos
 
   FROM `papajohnsec.papajohns_loyalty_ec.Bonus` B
+  -- Excluye cuentas de prueba (ver 00_vw_CuentasPrueba.sql)
+  LEFT JOIN `papajohnsec.papajohns_loyalty_ec.vw_CuentasPrueba` CP ON B.AccountID = CP.AccountID
+  WHERE CP.AccountID IS NULL
 )
 SELECT *
 FROM DATOS;

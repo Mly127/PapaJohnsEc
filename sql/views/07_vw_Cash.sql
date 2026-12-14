@@ -21,6 +21,9 @@ WITH DATOS AS
 
   FROM `papajohnsec.papajohns_loyalty_ec.RetailTransactionCash` TC
   LEFT JOIN `papajohnsec.papajohns_loyalty_ec.SubEntity` S ON TC.SubEntityID = S.SubEntityID
+  -- Excluye cuentas de prueba (ver 00_vw_CuentasPrueba.sql)
+  LEFT JOIN `papajohnsec.papajohns_loyalty_ec.vw_CuentasPrueba` CP ON TC.AccountID = CP.AccountID
+  WHERE CP.AccountID IS NULL
 )
 SELECT *
 FROM DATOS;

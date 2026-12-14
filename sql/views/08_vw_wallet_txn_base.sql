@@ -87,4 +87,7 @@ LEFT JOIN `papajohnsec.papajohns_loyalty_ec.RetailTransactionHeaders` TH
        AND CS.EntityID           = TH.EntityID
        AND CS.SubEntityID        = TH.SubEntityID
 LEFT JOIN `papajohnsec.papajohns_loyalty_ec.SubEntity` E ON CS.SubEntityID = E.SubEntityID
-LEFT JOIN `papajohnsec.papajohns_loyalty_ec.Accounts` A ON CS.AccountID = A.AccountID;
+LEFT JOIN `papajohnsec.papajohns_loyalty_ec.Accounts` A ON CS.AccountID = A.AccountID
+-- Excluye cuentas de prueba (ver 00_vw_CuentasPrueba.sql)
+LEFT JOIN `papajohnsec.papajohns_loyalty_ec.vw_CuentasPrueba` CP ON CS.AccountID = CP.AccountID
+WHERE CP.AccountID IS NULL;

@@ -96,4 +96,7 @@ SELECT
 
 FROM `papajohnsec.papajohns_loyalty_ec.Accounts` A
 LEFT JOIN TX_AGG TX ON A.AccountID = TX.AccountID
-LEFT JOIN REDEMPTIONS R ON A.AccountID = R.AccountID;
+LEFT JOIN REDEMPTIONS R ON A.AccountID = R.AccountID
+-- Excluye cuentas de prueba (ver 00_vw_CuentasPrueba.sql)
+LEFT JOIN `papajohnsec.papajohns_loyalty_ec.vw_CuentasPrueba` CP ON A.AccountID = CP.AccountID
+WHERE CP.AccountID IS NULL;
